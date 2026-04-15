@@ -97,15 +97,15 @@ export class UsuarioFormComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: (usuario) => {
-            this.form.patchValue({
-              nombre: usuario.nombre,
-              apellidos: usuario.apellidos,
-              correo: usuario.correo,
-              fechaNacimiento: new Date(usuario.fechaNacimiento),
-              tipoCuenta: usuario.tipoCuenta,
-              tarjetaCredito: usuario.tarjetaCredito,
-              generos: usuario.generos
-            });
+           this.form.patchValue({
+  nombre: usuario.nombre,
+  apellidos: usuario.apellidos,
+  correo: usuario.correo,
+  fechaNacimiento: new Date(usuario.fechaNacimiento),
+  tipoCuenta: usuario.tipoCuenta,
+  tarjetaCredito: usuario.tarjetaCredito,
+  generos: usuario.generos.map(g => g.id)
+});
           },
           error: (error) => {
             this.messageService.add({
@@ -126,14 +126,16 @@ export class UsuarioFormComponent implements OnInit, OnDestroy {
     }
 
     const payload: Usuario = {
-      nombre: this.form.value.nombre!,
-      apellidos: this.form.value.apellidos!,
-      correo: this.form.value.correo!,
-      fechaNacimiento: this.form.value.fechaNacimiento!.toISOString().split('T')[0],
-      tipoCuenta: this.form.value.tipoCuenta!,
-      tarjetaCredito: this.form.value.tarjetaCredito!,
-      generos: this.form.value.generos!
-    };
+  nombre: this.form.value.nombre!,
+  apellidos: this.form.value.apellidos!,
+  correo: this.form.value.correo!,
+  fechaNacimiento: this.form.value.fechaNacimiento!
+    .toISOString()
+    .split('T')[0],
+  tipoCuenta: this.form.value.tipoCuenta!,
+  tarjetaCredito: this.form.value.tarjetaCredito!,
+  generos: this.form.value.generos!.map(id => ({ id }))
+};
 
     const request = this.editando
       ? this.usuarioService.update(this.id!, payload)

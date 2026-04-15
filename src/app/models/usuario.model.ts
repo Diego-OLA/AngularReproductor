@@ -6,5 +6,8 @@ export interface Usuario {
   fechaNacimiento: string; // formato YYYY-MM-DD
   tipoCuenta: number; // 0 = Básica, 1 = Premium
   tarjetaCredito: string;
-  generos: number[]; // ids 
+  generos: GeneroSeleccionado[]; // ids 
+}
+export interface GeneroSeleccionado {
+  id: number;
 }
