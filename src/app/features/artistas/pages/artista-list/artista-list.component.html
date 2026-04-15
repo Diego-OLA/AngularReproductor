@@ -1,0 +1,37 @@
+<div class="page-wrapper">
+  <p-card class="content-card">
+    <div class="page-header">
+      <h2>Artistas</h2>
+      <a pButton type="button" label="Nuevo Artista" class="p-button-outlined" routerLink="/artistas/nuevo"></a>
+    </div>
+
+    <p-table [value]="artistas" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5,10,20]" responsiveLayout="scroll" sortMode="multiple" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
+          <th pSortableColumn="nombre">Nombre <p-sortIcon field="nombre"></p-sortIcon></th>
+          <th pSortableColumn="generoDTO.id">Género  <p-sortIcon field="generoDTO.id"></p-sortIcon></th>
+          <th>Acciones</th>
+        </tr>
+        <tr>
+          <th><input pInputText type="text" pColumnFilter field="id" placeholder="Buscar ID"></th>
+          <th><input pInputText type="text" pColumnFilter field="nombre" placeholder="Buscar nombre"></th>
+          <th><input pInputText type="text" pColumnFilter field="nombre" placeholder="Buscar género"></th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-artista>
+        <tr>
+          <td>{{ artista.id }}</td>
+          <td>{{ artista.nombre }}</td>
+          <td>
+            {{ generoMap.get(artista.generoDTO?.id) }}
+          </td>
+          <td>
+            <a pButton type="button" label="Editar" class="p-button-text" [routerLink]="['/artistas/editar', artista.id]"></a>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

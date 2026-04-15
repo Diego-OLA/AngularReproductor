@@ -1,0 +1,35 @@
+<div class="page-wrapper">
+  <p-card class="content-card">
+    <div class="page-header">
+      <h2>Álbumes</h2>
+      <a pButton type="button" label="Nuevo Álbum" class="p-button-outlined" routerLink="/albumes/nuevo"></a>
+    </div>
+
+    <p-table [value]="albumes" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5,10,20]" responsiveLayout="scroll" sortMode="multiple" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
+          <th pSortableColumn="titulo">Título <p-sortIcon field="titulo"></p-sortIcon></th>
+          <th pSortableColumn="artistaId">Artista ID <p-sortIcon field="artistaId"></p-sortIcon></th>
+          <th>Acciones</th>
+        </tr>
+        <tr>
+          <th><input pInputText type="text" pColumnFilter field="id" placeholder="Buscar ID"></th>
+          <th><input pInputText type="text" pColumnFilter field="titulo" placeholder="Buscar título"></th>
+          <th><input pInputText type="text" pColumnFilter field="artistaId" placeholder="Buscar artista"></th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-album>
+        <tr>
+          <td>{{ album.id }}</td>
+          <td>{{ album.titulo }}</td>
+          <td>{{ album.artistaId }}</td>
+          <td>
+            <a pButton type="button" label="Editar" class="p-button-text" [routerLink]="['/albumes/editar', album.id]"></a>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

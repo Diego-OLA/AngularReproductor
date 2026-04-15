@@ -1,0 +1,32 @@
+<div class="page-wrapper">
+  <p-card class="content-card" [header]="editando ? 'Editar Artista' : 'Nuevo Artista'">
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="flex flex-column gap-3">
+
+    <div class="flex flex-column gap-2">
+      <label>Nombre</label>
+      <input pInputText formControlName="nombre" placeholder="nombre">
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <label>Género</label>
+
+      <p-dropdown
+        formControlName="generoId"
+        [options]="generos"
+        optionLabel="nombre"
+        optionValue="id"
+        placeholder="Seleccione un género">
+      </p-dropdown>
+    </div>
+
+    <div class="flex gap-2">
+      <button pButton type="submit" label="Guardar" icon="pi pi-save">Guardar</button>
+      <button pButton type="button" severity="secondary" label="Cancelar"
+              (click)="router.navigate(['/artistas'])">
+              cancelar
+      </button>
+    </div>
+
+    </form>
+  </p-card>
+</div>

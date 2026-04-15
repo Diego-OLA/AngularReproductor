@@ -1,0 +1,101 @@
+<div class="page-wrapper">
+  <p-card class="content-card" [header]="editando ? 'Editar Usuario' : 'Nuevo Usuario'">
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="flex flex-column gap-3">
+
+      <div class="flex flex-column gap-2">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          pInputText
+          formControlName="nombre"
+          placeholder="Nombre del usuario"
+          [disabled]="cargando">
+      </div>
+
+      <div class="flex flex-column gap-2">
+        <label for="apellidos">Apellidos</label>
+        <input
+          id="apellidos"
+          pInputText
+          formControlName="apellidos"
+          placeholder="Apellidos del usuario"
+          [disabled]="cargando">
+      </div>
+
+      <div class="flex flex-column gap-2">
+        <label for="correo">Correo</label>
+        <input
+          id="correo"
+          pInputText
+          type="email"
+          formControlName="correo"
+          placeholder="Correo electrónico"
+          [disabled]="cargando">
+      </div>
+
+      <div class="flex flex-column gap-2">
+        <label for="fechaNacimiento">Fecha de Nacimiento</label>
+        <p-calendar
+          inputId="fechaNacimiento"
+          formControlName="fechaNacimiento"
+          dateFormat="yy-mm-dd"
+          [disabled]="cargando">
+        </p-calendar>
+      </div>
+
+      <div class="flex flex-column gap-2">
+        <label for="tipoCuenta">Tipo de Cuenta</label>
+        <p-dropdown
+          inputId="tipoCuenta"
+          formControlName="tipoCuenta"
+          [options]="tiposCuenta"
+          placeholder="Seleccione el tipo de cuenta"
+          [disabled]="cargando"
+          [showClear]="true">
+        </p-dropdown>
+      </div>
+
+      <div class="flex flex-column gap-2">
+        <label for="tarjetaCredito">Tarjeta de Crédito</label>
+        <input
+          id="tarjetaCredito"
+          pInputText
+          formControlName="tarjetaCredito"
+          placeholder="Número de tarjeta"
+          [disabled]="cargando">
+      </div>
+
+      <div class="flex flex-column gap-2">
+        <label for="generos">Géneros</label>
+        <p-multiSelect
+          inputId="generos"
+          formControlName="generos"
+          [options]="generos"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccione géneros"
+          [disabled]="cargando || generos.length === 0">
+        </p-multiSelect>
+      </div>
+
+      <div class="flex gap-2">
+        <p-button
+          type="submit"
+          label="Guardar"
+          [disabled]="form.invalid || cargando"
+          [loading]="cargando">
+        </p-button>
+        <p-button
+          type="button"
+          severity="secondary"
+          label="Cancelar"
+          routerLink="/usuarios"
+          [disabled]="cargando">
+        </p-button>
+      </div>
+
+    </form>
+  </p-card>
+</div>
+
+<p-toast></p-toast>
