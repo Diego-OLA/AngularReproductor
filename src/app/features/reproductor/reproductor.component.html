@@ -1,17 +1,68 @@
-<div class="card flex justify-content-center">
-    <p-card header="Advanced Card" subheader="Card Subheader" [style]="{ width: '360px' }">
-        <ng-template pTemplate="header">
-            <img alt="Card" src="https://primefaces.org/cdn/primeng/images/card-ng.jpg" />
-        </ng-template>
-        <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Inventore sed consequuntur error repudiandae numquam deserunt quisquam repellat libero asperiores earum nam nobis, culpa ratione quam perferendis esse, cupiditate neque
-            quas!
-        </p>
-        <ng-template pTemplate="footer">
-            <div class="flex gap-3 mt-1">
-                <p-button label="Cancel" severity="secondary" class="w-full" styleClass="w-full" />
-                <p-button label="Save" class="w-full" styleClass="w-full" />
-            </div>
-        </ng-template>
+<div class="page-wrapper">
+  <div class="card flex justify-content-center">
+    <p-card header="Reproductor" [style]="{ width: '420px' }">
+      <ng-template pTemplate="title">
+        <div class="font-bold text-xl">{{ mensaje || 'Cargar canción aleatoria' }}</div>
+      </ng-template>
+
+      <div class="mb-3">
+        <label for="usuario" class="block text-sm font-medium mb-2">Seleccionar Usuario:</label>
+        <p-dropdown
+          id="usuario"
+          [options]="usuarios"
+          [(ngModel)]="usuarioSeleccionado"
+          optionLabel="nombre"
+          placeholder="Selecciona un usuario"
+          [showClear]="true"
+          class="w-full">
+          <ng-template let-usuario pTemplate="selectedItem">
+            <div *ngIf="usuario">{{ usuario.nombre }} {{ usuario.apellidos }}</div>
+          </ng-template>
+          <ng-template let-usuario pTemplate="item">
+            <div>{{ usuario.nombre }} {{ usuario.apellidos }}</div>
+          </ng-template>
+        </p-dropdown>
+      </div>
+
+      <ng-container *ngIf="cancion as currentCancion; else sinCancion">
+        <div class="mb-3">
+          <div class="font-semibold">Track:</div>
+          <div>{{ currentCancion.numeroTrack }} - {{ currentCancion.nombre }}</div>
+        </div>
+
+        <div class="mb-3">
+          <div class="font-semibold">Artista:</div>
+          <div>{{ currentCancion.artistaDTO?.nombre || '-' }}</div>
+        </div>
+
+        <div class="mb-3">
+          <div class="font-semibold">Álbum:</div>
+          <div>{{ currentCancion.albumDTO?.titulo || '-' }}</div>
+        </div>
+
+        <div class="mb-3">
+          <div class="font-semibold">Duración:</div>
+          <div>{{ currentCancion.duracionMinutos }} min</div>
+        </div>
+
+        <div class="mb-3">
+          <div class="font-semibold">Género:</div>
+          <div>{{ currentCancion.artistaDTO?.generoDTO?.nombre || '-' }}</div>
+        </div>
+      </ng-container>
+
+      <ng-template #sinCancion>
+        <p>{{ mensaje || 'No hay canción cargada aún.' }}</p>
+      </ng-template>
+
+      <ng-template pTemplate="footer">
+        <div class="flex gap-3 mt-3">
+          <button pButton type="button" label="Prev" title="Canción anterior" (click)="cargarCancionRandom()" [disabled]="cargando || !usuarioSeleccionado"></button>
+          <button pButton type="button" label="Next" title="Canción siguiente" (click)="cargarCancionRandom()" [disabled]="cargando || !usuarioSeleccionado"></button>
+          <button pButton type="button" label="Play" title="Reproducir canción" class="p-button-success" [disabled]="!cancion"></button>
+          <button pButton type="button" label="Stop" title="Detener canción" class="p-button-secondary" [disabled]="!cancion"></button>
+        </div>
+      </ng-template>
     </p-card>
+  </div>
 </div>

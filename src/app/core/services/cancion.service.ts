@@ -27,6 +27,12 @@ export class CancionService {
     );
   }
 
+  findRandom(id: number): Observable<{message: string, cancion: Cancion}> {
+    return this.http.get<{message: string, cancion: Cancion}>(`${this.api}/random/${id}`).pipe(
+      map(response => ({ message: response.message, cancion: this.mapearCancion(response.cancion) }))
+    );
+  }
+
   save(cancion: Cancion): Observable<any> {
     return this.http.post(this.api, this.prepararCancion(cancion));
   }

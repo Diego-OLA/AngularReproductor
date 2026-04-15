@@ -14,6 +14,7 @@ export class NavbarComponent {
     { label: 'Usuarios', icon: 'pi pi-users', routerLink: '/usuarios' },
     { label: 'Canciones', icon: 'pi pi-play', routerLink: '/canciones' },
     { label: 'Artistas', icon: 'pi pi-user', routerLink: '/artistas' },
-    { label: 'Géneros', icon: 'pi pi-list', routerLink: '/generos' }
+    { label: 'Géneros', icon: 'pi pi-list', routerLink: '/generos' },
+     { label: 'Reproductor', icon: 'pi pi-list', routerLink: '' }
   ];
 }

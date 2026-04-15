@@ -1,5 +1,8 @@
 export interface Artista {
   id?: number;
   nombre: string;
-  generoDTO: {id:number};
+  generoDTO: {
+    id: number;
+    nombre?: string;
+  };
 }
